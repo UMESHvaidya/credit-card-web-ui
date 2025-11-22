@@ -1,0 +1,436 @@
+.tier-comparison {
+  padding: 120px 0;
+  background: linear-gradient(180deg, #0a0a0a 0%, #16213e 50%, #0a0a0a 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.tier-comparison::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 1200px;
+  height: 1200px;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.comparison-header {
+  text-align: center;
+  margin-bottom: 60px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Billing Toggle */
+.billing-toggle {
+  display: inline-flex;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 6px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 32px;
+}
+
+.billing-toggle button {
+  padding: 12px 24px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.billing-toggle button.active {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  box-shadow: 0 4px 12px rgba(168, 85, 247, 0.3);
+}
+
+.save-badge {
+  display: inline-block;
+  background: var(--accent);
+  color: #0a0a0a;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  margin-left: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Comparison Grid */
+.comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.tier-column {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: fadeInUp 0.6s ease backwards;
+}
+
+.tier-column:nth-child(1) { animation-delay: 0.1s; }
+.tier-column:nth-child(2) { animation-delay: 0.2s; }
+.tier-column:nth-child(3) { animation-delay: 0.3s; }
+
+.tier-column::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 24px;
+  padding: 1px;
+  background: linear-gradient(135deg, transparent, transparent);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.tier-column:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.tier-column:hover::before {
+  opacity: 1;
+}
+
+.tier-column[data-tier="platinum"]::before {
+  background: linear-gradient(135deg, #a855f7, #3b82f6);
+}
+
+.tier-column[data-tier="gold"]::before {
+  background: linear-gradient(135deg, #fbbf24, #f97316);
+}
+
+.tier-column[data-tier="silver"]::before {
+  background: linear-gradient(135deg, #94a3b8, #64748b);
+}
+
+.tier-column.highlighted {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.05), rgba(59, 130, 246, 0.05));
+  border-color: var(--primary);
+  transform: scale(1.05);
+  box-shadow: 0 24px 64px rgba(168, 85, 247, 0.3);
+}
+
+.popular-badge {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 8px 20px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 8px 16px rgba(168, 85, 247, 0.4);
+  z-index: 2;
+}
+
+/* Tier Header */
+.tier-header {
+  text-align: center;
+  margin-bottom: 32px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.tier-icon {
+  font-size: 64px;
+  margin-bottom: 16px;
+  filter: drop-shadow(0 4px 12px currentColor);
+}
+
+.tier-name {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.tier-tagline {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+.tier-pricing {
+  margin-top: 24px;
+}
+
+.price {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.currency {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.amount {
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.period {
+  font-size: 16px;
+  color: var(--text-secondary);
+}
+
+.price-note {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* Tier Rewards */
+.tier-rewards {
+  margin-bottom: 32px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.rewards-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+}
+
+.rewards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.reward-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+  transition: background 0.3s ease;
+}
+
+.reward-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.reward-category {
+  font-size: 14px;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.reward-rate {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* Tier Benefits */
+.tier-benefits {
+  flex: 1;
+  margin-bottom: 32px;
+}
+
+.benefits-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+}
+
+.benefits-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.benefit-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.check-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--primary);
+  margin-top: 2px;
+}
+
+/* CTA Button */
+.tier-cta-btn {
+  width: 100%;
+  padding: 16px 32px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.tier-cta-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.tier-cta-btn span {
+  position: relative;
+  z-index: 1;
+}
+
+.tier-cta-btn:hover {
+  border-color: var(--primary);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(168, 85, 247, 0.3);
+}
+
+.tier-cta-btn:hover::before {
+  opacity: 1;
+}
+
+.tier-column.highlighted .tier-cta-btn {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border-color: var(--primary);
+  color: white;
+  box-shadow: 0 8px 24px rgba(168, 85, 247, 0.3);
+}
+
+/* Comparison Footer */
+.comparison-footer {
+  text-align: center;
+  margin-top: 48px;
+}
+
+.footer-note {
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .comparison-grid {
+    gap: 24px;
+  }
+  
+  .tier-column {
+    padding: 32px;
+  }
+}
+
+@media (max-width: 968px) {
+  .comparison-grid {
+    grid-template-columns: 1fr;
+    max-width: 600px;
+  }
+  
+  .tier-column.highlighted {
+    transform: scale(1);
+    order: -1;
+  }
+  
+  .tier-column:hover {
+    transform: translateY(-4px);
+  }
+}
+
+@media (max-width: 640px) {
+  .tier-comparison {
+    padding: 80px 0;
+  }
+  
+  .tier-column {
+    padding: 24px;
+  }
+  
+  .tier-icon {
+    font-size: 48px;
+  }
+  
+  .tier-name {
+    font-size: 28px;
+  }
+  
+  .amount {
+    font-size: 48px;
+  }
+  
+  .billing-toggle {
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .billing-toggle button {
+    width: 100%;
+  }
+}
